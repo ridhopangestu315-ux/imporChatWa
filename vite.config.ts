@@ -23,6 +23,6 @@ function githubPagesSpaFallback(): Plugin {
 }
 
 export default defineConfig({
-  base: '/eksporChatWa/',
+  base: '/imporChatWa/',
   plugins: [react(), githubPagesSpaFallback()],
 });
