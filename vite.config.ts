@@ -2,8 +2,8 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Emits dist/404.html as a copy of the built index.html so GitHub Pages
- * gracefully serves the React SPA for any subpath.
+ * Emits dist/404.html (copy of built index.html for SPA routing) and
+ * dist/.nojekyll so GitHub Pages serves all static Vite assets directly.
  */
 function githubPagesSpaFallback(): Plugin {
   return {
@@ -18,6 +18,11 @@ function githubPagesSpaFallback(): Plugin {
           source: indexAsset.source,
         });
       }
+      this.emitFile({
+        type: 'asset',
+        fileName: '.nojekyll',
+        source: '',
+      });
     },
   };
 }
